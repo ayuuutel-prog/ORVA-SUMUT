@@ -125,6 +125,23 @@ html, body, [class*="css"] { font-family: 'Plus Jakarta Sans', sans-serif; }
 }
 [data-testid="stDataFrame"] { border:1px solid #E6E2D7; border-radius:12px; overflow:hidden; }
 div[data-testid="stAlert"] { border-radius:13px; }
+.orva-guide {
+    display:flex; align-items:center; gap:15px; padding:12px 16px;
+    margin: 0 0 18px 0; border-radius:18px;
+    background:linear-gradient(100deg,#FFF3D9,#F2F8EC);
+    border:1px solid #EBD8AF; box-shadow:0 5px 16px rgba(30,65,42,.05);
+}
+.orva-guide .guide-copy { color:#4B573F; line-height:1.55; font-size:.92rem; }
+.orva-guide .guide-copy b { color:#174A32; }
+.photo-card {
+    background:#fff; border:1px solid #EAE4D7; border-radius:17px;
+    padding:12px; box-shadow:0 5px 17px rgba(30,65,42,.05); height:100%;
+}
+.photo-card img { border-radius:12px; }
+.photo-credit { color:#7C877F; font-size:.68rem; margin-top:5px; line-height:1.4; }
+.photo-note { color:#68756C; font-size:.78rem; }
+.mascot-point { animation: point 2.4s ease-in-out infinite; transform-origin: 145px 130px; }
+@keyframes point { 0%,100% { transform:rotate(0deg); } 50% { transform:rotate(-7deg); } }
 hr { border-color:#E9E3D7; }
 .footer { text-align:center; color:#78857C; font-size:.75rem; padding:20px 0 4px; line-height:1.8; }
 @keyframes fadeUp { from {opacity:0; transform:translateY(12px);} to {opacity:1; transform:translateY(0);} }
@@ -165,12 +182,29 @@ def tampilkan_maskot(ukuran="normal"):
       <path d="M70 153 Q91 162 111 153" fill="none" stroke="#F6B72E" stroke-width="4"/>
       <path d="M59 153 Q37 145 31 126" fill="none" stroke="#FFD45A" stroke-width="9" stroke-linecap="round"/>
       <circle cx="29" cy="123" r="9" fill="#FFD45A" stroke="#C77B12" stroke-width="3"/>
-      <path d="M125 153 Q148 146 151 128" fill="none" stroke="#FFD45A" stroke-width="9" stroke-linecap="round"/>
-      <circle cx="152" cy="125" r="9" fill="#FFD45A" stroke="#C77B12" stroke-width="3"/>
+      <g class="mascot-point">
+        <path d="M124 151 Q139 141 145 119" fill="none" stroke="#FFD45A" stroke-width="10" stroke-linecap="round"/>
+        <path d="M141 121 L148 98 Q150 92 155 95 L156 111 L166 103 Q172 100 174 106 Q176 110 171 114 L157 130 Q151 136 145 131Z"
+              fill="#FFD45A" stroke="#C77B12" stroke-width="3" stroke-linejoin="round"/>
+      </g>
       <path d="M76 172 L72 183 M108 172 L112 183" stroke="#16492F" stroke-width="7" stroke-linecap="round"/>
       <path d="M62 184 Q74 177 84 184 L83 190 L61 190Z M101 184 Q113 177 124 184 L126 190 L103 190Z" fill="#F8F4E8" stroke="#16492F" stroke-width="3"/>
     </svg>
     """, unsafe_allow_html=True)
+
+
+# =========================================================
+# PEMANDU ORVA UNTUK SETIAP HALAMAN
+# =========================================================
+def tampilkan_pemandu(pesan):
+    kiri, kanan = st.columns([1, 5])
+    with kiri:
+        tampilkan_maskot("kecil")
+    with kanan:
+        st.markdown(
+            f'<div class="mascot-note"><b>ORVA:</b> {pesan}</div>',
+            unsafe_allow_html=True
+        )
 
 # =========================================================
 # LOGIN ADMIN
@@ -237,6 +271,19 @@ st.markdown("""
   <div class="hero-tag">🌱 DATA TERINTEGRASI · EDUKASI PERTANIAN · SUMATERA UTARA</div>
 </div>
 """, unsafe_allow_html=True)
+
+pesan_pemandu = {
+    "📊 Data & Statistik": "Ayo amati angka produksi, luas panen, produktivitas, dan grafik. Gunakan filter untuk membandingkan wilayah dan tahun.",
+    "🌾 Mengenal Padi": "Di halaman ini kamu bisa mengenal lingkungan budidaya, bagian tanaman, dan tahapan pertumbuhan padi.",
+    "🌱 Varietas Padi": "Yuk, kenali beberapa varietas padi. Ingat, foto yang ditampilkan merupakan ilustrasi tanaman padi, bukan identifikasi varietas tertentu.",
+    "🧑‍🌾 Panduan Budidaya": "Ikuti tahapan umum budidaya dan sesuaikan praktiknya dengan kondisi lahan serta arahan penyuluh setempat.",
+    "🗓️ Kalender Tanam": "Sebelum menentukan jadwal tanam, periksa informasi iklim terbaru dan kondisi air di wilayahmu.",
+    "💡 Wawasan Pertanian": "Perhatikan hubungan antara luas panen, produktivitas, produksi, dan penanganan pascapanen.",
+    "📚 Sumber Data": "Periksa sumber, tahun, satuan, dan status data sebelum menggunakan angka untuk analisis.",
+    "ℹ️ Tentang ORVA": "ORVA menghubungkan informasi produksi padi dan materi edukasi dalam satu portal."
+}
+if halaman != "🏠 Beranda":
+    tampilkan_pemandu(pesan_pemandu.get(halaman, "Selamat menjelajahi ORVA SUMUT!"))
 
 # =========================================================
 # HALAMAN BERANDA
@@ -389,8 +436,37 @@ elif halaman == "📊 Data & Statistik":
                     "luas_panen":"Luas Panen (ha)","produktivitas":"Produktivitas (ku/ha)",
                     "jumlah_produksi":"Produksi (ton)","updated_at":"Terakhir Diperbarui"}
                 tabel_tampil = data_filter[kolom_tampil].rename(columns=nama_kolom)
+                warna_mejikuhibiniu = [
+                    "#FCE4EC",  # merah
+                    "#FCE8D5",  # jingga
+                    "#FFF6CC",  # kuning
+                    "#E4F3DF",  # hijau
+                    "#DDF0FA",  # biru
+                    "#E8E2F7",  # nila
+                    "#F2E0F4"   # ungu
+                ]
+                tabel_berwarna = (
+                    tabel_tampil.style
+                    .apply(
+                        lambda baris: [
+                            f"background-color: {warna_mejikuhibiniu[baris.name % len(warna_mejikuhibiniu)]}; color: #26382D;"
+                        ] * len(baris),
+                        axis=1
+                    )
+                    .set_table_styles([
+                        {"selector": "th", "props": [
+                            ("background-color", "#174A32"),
+                            ("color", "white"),
+                            ("font-weight", "bold")
+                        ]},
+                        {"selector": "td", "props": [
+                            ("border-bottom", "1px solid #FFFFFF"),
+                            ("padding", "8px")
+                        ]}
+                    ])
+                )
                 with st.container(border=True):
-                    st.dataframe(tabel_tampil,use_container_width=True,hide_index=True,
+                    st.dataframe(tabel_berwarna,use_container_width=True,hide_index=True,
                         column_config={
                             "Luas Panen (ha)":st.column_config.NumberColumn(format="%.2f"),
                             "Produktivitas (ku/ha)":st.column_config.NumberColumn(format="%.2f"),
@@ -517,13 +593,40 @@ elif halaman == "🌾 Mengenal Padi":
     with b:
         tampilkan_maskot("kecil")
     st.markdown("### Jenis lingkungan budidaya padi")
+    st.caption("Foto merupakan ilustrasi kondisi budidaya. Karakter lahan di setiap daerah dapat berbeda.")
     jenis = st.columns(3)
-    with jenis[0]:
-        st.markdown('<div class="info-card"><h3>🌊 Padi Sawah</h3><p>Dibudidayakan pada lahan yang umumnya memiliki pengelolaan air atau genangan, baik melalui irigasi maupun tadah hujan.</p></div>',unsafe_allow_html=True)
-    with jenis[1]:
-        st.markdown('<div class="info-card"><h3>⛰️ Padi Gogo</h3><p>Dibudidayakan di lahan kering dan mengandalkan curah hujan serta pengelolaan kelembapan tanah.</p></div>',unsafe_allow_html=True)
-    with jenis[2]:
-        st.markdown('<div class="info-card"><h3>🌿 Padi Rawa</h3><p>Dibudidayakan pada lahan rawa dengan kondisi tata air yang khas dan perlu dikelola sesuai karakter lahannya.</p></div>',unsafe_allow_html=True)
+    foto_jenis = [
+        (
+            "Padi Sawah",
+            "Dibudidayakan pada lahan yang umumnya memiliki pengelolaan air atau genangan, baik melalui irigasi maupun tadah hujan.",
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Rice_Paddy_Field.jpg",
+            "Foto: Prathvi Acharya · Wikimedia Commons · CC BY 4.0",
+            "https://commons.wikimedia.org/wiki/File:Rice_Paddy_Field.jpg"
+        ),
+        (
+            "Padi Gogo",
+            "Dibudidayakan di lahan kering dan mengandalkan curah hujan serta pengelolaan kelembapan tanah.",
+            "https://commons.wikimedia.org/wiki/Special:FilePath/4_upland_rice_field.jpg",
+            "Foto: Wikimedia Commons · Public domain (PD-user)",
+            "https://commons.wikimedia.org/wiki/File:4_upland_rice_field.jpg"
+        ),
+        (
+            "Padi Rawa",
+            "Dibudidayakan pada lahan rawa dengan kondisi tata air yang khas dan perlu dikelola sesuai karakter lahannya.",
+            "https://commons.wikimedia.org/wiki/Special:FilePath/Rice_Field_Indonesia.jpg",
+            "Foto ilustrasi sawah Indonesia: EkoSadewo · Wikimedia Commons · CC BY-SA 4.0",
+            "https://commons.wikimedia.org/wiki/File:Rice_Field_Indonesia.jpg"
+        )
+    ]
+    for col, item in zip(jenis, foto_jenis):
+        with col:
+            st.image(item[2], use_container_width=True)
+            st.markdown(
+                f'<div class="info-card"><h3>{item[0]}</h3><p>{item[1]}</p>'
+                f'<div class="photo-credit">{item[3]}<br><a href="{item[4].replace(" ", "_")}" target="_blank">Lihat sumber foto</a></div></div>',
+                unsafe_allow_html=True
+            )
+    st.caption("Catatan: foto Padi Rawa pada halaman ini bersifat ilustratif, bukan dokumentasi spesifik lahan rawa. ORVA tidak mengklaim foto tersebut sebagai foto lokasi Sumatera Utara.")
     st.markdown("### Tahapan pertumbuhan padi")
     tahapan = [
         ("01","Perkecambahan","Benih mulai berkecambah dan membentuk akar serta tunas."),
@@ -545,6 +648,13 @@ elif halaman == "🌱 Varietas Padi":
     st.markdown('<div class="section-kicker">Pengetahuan varietas</div>', unsafe_allow_html=True)
     st.markdown('<div class="section-title">Mengenal Varietas Padi</div>', unsafe_allow_html=True)
     st.info("Informasi berikut merupakan pengenalan umum. Kesesuaian varietas dan potensi hasil harus diperiksa melalui deskripsi resmi varietas serta rekomendasi setempat.")
+    st.markdown("### Galeri tanaman padi")
+    st.image(
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Ripening_rice_plants_in_paddy_field,_Indonesia.jpg",
+        caption="Tanaman padi yang menguning menjelang panen. Foto: Undeka 11 · Wikimedia Commons · CC BY-SA 4.0",
+        use_container_width=True
+    )
+    st.caption("Foto ini menggambarkan tanaman padi secara umum, bukan foto autentik yang memastikan identitas varietas Ciherang, Mekongga, Inpari 32, atau Inpari 42.")
     varietas = [
         ("Ciherang","Salah satu varietas padi sawah yang banyak dikenal petani. Pemilihan benih tetap perlu mempertimbangkan kondisi lahan dan rekomendasi wilayah."),
         ("Mekongga","Varietas padi sawah yang dikenal luas. Perhatikan kesesuaian agroekosistem dan ketahanan terhadap organisme pengganggu."),
@@ -571,6 +681,11 @@ elif halaman == "🧑‍🌾 Panduan Budidaya":
     st.markdown('<div class="section-kicker">Panduan praktis</div>', unsafe_allow_html=True)
     st.markdown('<div class="section-title">Tahapan Umum Budidaya Padi</div>', unsafe_allow_html=True)
     st.warning("Panduan ini bersifat edukatif dan umum. Praktik di lapangan perlu disesuaikan dengan varietas, kondisi lahan, musim, dan arahan penyuluh setempat.")
+    st.image(
+        "https://commons.wikimedia.org/wiki/Special:FilePath/Planting_Rice.jpg",
+        caption="Ilustrasi petani menanam padi. Foto: Lccia95 · Wikimedia Commons · CC BY-SA 4.0",
+        use_container_width=True
+    )
     langkah = [
         ("Persiapan lahan","Periksa kondisi tanah, sumber air, drainase, dan riwayat lahan. Siapkan lahan sesuai sistem budidaya yang digunakan."),
         ("Pemilihan benih","Pilih benih bermutu, berlabel, dan sesuai dengan kondisi agroekosistem setempat."),
@@ -603,7 +718,14 @@ elif halaman == "🗓️ Kalender Tanam":
     for item in checks:
         st.markdown(f"- {item}")
     st.warning("ORVA tidak menampilkan tanggal tanam otomatis karena rekomendasi tanam harus berbasis data iklim dan kondisi lokal terbaru. Hindari menggunakan kalender umum sebagai kepastian jadwal.")
-    st.markdown("**Sumber informasi yang dapat diperiksa:** BMKG, Kementerian Pertanian, Dinas Pertanian setempat, dan penyuluh pertanian.")
+    st.markdown("### Tautan informasi iklim resmi BMKG")
+    st.markdown("""
+    - [Portal Informasi Iklim BMKG](https://iklim.bmkg.go.id/id/) — prediksi curah hujan, prakiraan musim, dan informasi iklim.
+    - [Prediksi Musim Hujan 2026/2027](https://www.bmkg.go.id/iklim/prediksi-musim/prediksi-musim-hujan-2026-2027-di-indonesia) — informasi prakiraan musim hujan nasional.
+    - [Peringatan Dini BMKG](https://www.bmkg.go.id/peringatan-dini/) — informasi peringatan cuaca dan iklim.
+    """)
+    st.info("Pilih informasi dan wilayah yang paling sesuai dengan lokasi lahan. Prediksi tingkat nasional tidak otomatis menjadi jadwal tanam untuk setiap desa atau kecamatan.")
+    st.markdown("**Sumber informasi lain:** Kementerian Pertanian, Dinas Pertanian setempat, dan penyuluh pertanian.")
 
 # =========================================================
 # HALAMAN WAWASAN PERTANIAN
