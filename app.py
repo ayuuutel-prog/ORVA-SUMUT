@@ -375,11 +375,41 @@ elif halaman == "📊 Data & Statistik":
                 st.markdown('<div class="section-kicker">Analisis komparatif</div>', unsafe_allow_html=True)
                 st.markdown('<div class="section-title">Perbandingan Produksi Antar Kabupaten</div>', unsafe_allow_html=True)
                 data_grafik = data_filter.groupby("nama_kabupaten_kota", as_index=False)["jumlah_produksi"].sum().sort_values("jumlah_produksi")
-                fig1 = px.bar(data_grafik, x="jumlah_produksi", y="nama_kabupaten_kota", orientation="h",
-                              color="jumlah_produksi", color_continuous_scale=["#F8D9A8", "#EFA13A", "#1B563C"],
-                              labels={"nama_kabupaten_kota":"Kabupaten", "jumlah_produksi":"Produksi (ton)"},
-                              text="jumlah_produksi")
-                fig1.update_traces(texttemplate="%{text:,.0f}", textposition="outside", cliponaxis=False)
+                # Palet MEJIKUHIBINIU untuk setiap batang kabupaten/kota
+                palet_mejikuhibiniu = [
+                    "#E85D75",  # Merah
+                    "#F28E2B",  # Jingga
+                    "#F2C94C",  # Kuning
+                    "#63B96B",  # Hijau
+                    "#3FA9F5",  # Biru
+                    "#5965D8",  # Nila
+                    "#A66DD4",  # Ungu
+                ]
+                daftar_wilayah_grafik = data_grafik["nama_kabupaten_kota"].tolist()
+                warna_wilayah = {
+                    wilayah: palet_mejikuhibiniu[i % len(palet_mejikuhibiniu)]
+                    for i, wilayah in enumerate(daftar_wilayah_grafik)
+                }
+
+                fig1 = px.bar(
+                    data_grafik,
+                    x="jumlah_produksi",
+                    y="nama_kabupaten_kota",
+                    orientation="h",
+                    color="nama_kabupaten_kota",
+                    color_discrete_map=warna_wilayah,
+                    labels={
+                        "nama_kabupaten_kota": "Kabupaten",
+                        "jumlah_produksi": "Produksi (ton)"
+                    },
+                    text="jumlah_produksi"
+                )
+                fig1.update_traces(
+                    texttemplate="%{text:,.0f}",
+                    textposition="outside",
+                    cliponaxis=False,
+                    marker_line_width=0
+                )
                 fig1.update_layout(height=380, margin=dict(l=10,r=65,t=20,b=35),
                     paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
                     font=dict(family="Plus Jakarta Sans, sans-serif",color="#294536"),
@@ -389,10 +419,27 @@ elif halaman == "📊 Data & Statistik":
                 st.markdown('<div class="section-kicker">Tren tahunan</div>', unsafe_allow_html=True)
                 st.markdown('<div class="section-title">Perkembangan Produksi Padi</div>', unsafe_allow_html=True)
                 data_tahun = data_filter.groupby("tahun", as_index=False)["jumlah_produksi"].sum().sort_values("tahun")
-                fig2 = px.line(data_tahun, x="tahun", y="jumlah_produksi", markers=True,
-                               labels={"tahun":"Tahun","jumlah_produksi":"Produksi (ton)"})
-                fig2.update_traces(line=dict(color="#1B563C",width=4),
-                    marker=dict(size=10,color="#F39A24",line=dict(width=2,color="#FFFFFF")))
+                fig2 = px.line(
+                    data_tahun,
+                    x="tahun",
+                    y="jumlah_produksi",
+                    markers=True,
+                    labels={"tahun": "Tahun", "jumlah_produksi": "Produksi (ton)"}
+                )
+                # Garis tren menggunakan nila, sedangkan titik tahun memakai
+                # urutan warna MEJIKUHIBINIU agar tiap periode mudah dibedakan.
+                warna_titik_tahunan = [
+                    palet_mejikuhibiniu[i % len(palet_mejikuhibiniu)]
+                    for i in range(len(data_tahun))
+                ]
+                fig2.update_traces(
+                    line=dict(color="#5965D8", width=4),
+                    marker=dict(
+                        size=11,
+                        color=warna_titik_tahunan,
+                        line=dict(width=2, color="#FFFFFF")
+                    )
+                )
                 fig2.update_layout(height=340,margin=dict(l=10,r=20,t=20,b=35),
                     paper_bgcolor="rgba(0,0,0,0)",plot_bgcolor="rgba(0,0,0,0)",
                     font=dict(family="Plus Jakarta Sans, sans-serif",color="#294536"),
