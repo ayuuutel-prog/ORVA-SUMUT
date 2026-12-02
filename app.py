@@ -40,7 +40,63 @@ html, body, [class*="css"] { font-family: 'Plus Jakarta Sans', sans-serif; }
     background: linear-gradient(180deg, #F6A52E 0%, #F18D1D 58%, #E97B13 100%);
     border-right: 3px solid rgba(255,255,255,.35);
 }
-[data-testid="stSidebar"] * { color: #fff !important; }
+/* Warna teks default sidebar: gelap agar terbaca di latar jingga */
+[data-testid="stSidebar"] * {
+    color: #26382E !important;
+}
+
+/* Identitas ORVA tetap putih pada bagian logo */
+[data-testid="stSidebar"] .sidebar-logo,
+[data-testid="stSidebar"] .sidebar-logo * {
+    color: #FFFFFF !important;
+}
+
+/* Judul dan label sidebar */
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+    color: #26382E !important;
+}
+
+/* Pesan Mode Pengunjung dan pesan status */
+[data-testid="stSidebar"] [data-testid="stAlert"],
+[data-testid="stSidebar"] [data-testid="stAlert"] * {
+    color: #26382E !important;
+}
+
+/* Kolom password dan placeholder */
+[data-testid="stSidebar"] input,
+[data-testid="stSidebar"] input:focus {
+    color: #26382E !important;
+    -webkit-text-fill-color: #26382E !important;
+    background-color: #FFFFFF !important;
+}
+[data-testid="stSidebar"] input::placeholder {
+    color: #78847C !important;
+    -webkit-text-fill-color: #78847C !important;
+    opacity: 1 !important;
+}
+
+/* Tombol login dan logout tetap kontras */
+[data-testid="stSidebar"] .stButton button,
+[data-testid="stSidebar"] .stFormSubmitButton button {
+    background: #174A32 !important;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(255,255,255,.35) !important;
+}
+[data-testid="stSidebar"] .stButton button *,
+[data-testid="stSidebar"] .stFormSubmitButton button * {
+    color: #FFFFFF !important;
+}
+
+/* Pilihan navigasi */
+[data-testid="stSidebar"] [data-testid="stRadio"] label,
+[data-testid="stSidebar"] [data-testid="stRadio"] label * {
+    color: #26382E !important;
+}
 [data-testid="stSidebar"] [data-testid="stForm"] {
     background: rgba(111,57,7,.13); padding: 13px;
     border: 1px solid rgba(255,255,255,.28); border-radius: 15px;
@@ -229,7 +285,7 @@ menu_halaman = [
 
 with st.sidebar:
     st.markdown("""
-    <div style="text-align:center;padding:8px 0 3px;">
+    <div class="sidebar-logo" style="text-align:center;padding:8px 0 3px;">
       <div style="font-size:2.6rem;">🌾</div>
       <div style="font-family:'Times New Roman',serif;font-size:2rem;font-weight:bold;line-height:1;color:#fff;">ORVA<br>SUMUT</div>
       <div style="font-size:.68rem;letter-spacing:.09em;margin-top:8px;">PORTAL INFORMASI PADI</div>
