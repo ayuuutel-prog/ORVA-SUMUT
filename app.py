@@ -510,12 +510,19 @@ elif halaman == "📊 Data & Statistik":
 
                 st.markdown('<div class="section-kicker">Sebaran wilayah</div>', unsafe_allow_html=True)
                 st.markdown('<div class="section-title">Peta Kabupaten Terintegrasi</div>', unsafe_allow_html=True)
+                # Koordinat perkiraan titik tengah wilayah (bukan batas administrasi resmi).
+                # Nama wilayah disamakan dengan nama pada tabel produksi_padi.
                 koordinat = pd.DataFrame([
-                    {"nama_kabupaten_kota":"Deli Serdang","lat":3.420,"lon":98.704},
-                    {"nama_kabupaten_kota":"Serdang Bedagai","lat":3.390,"lon":99.020},
-                    {"nama_kabupaten_kota":"Simalungun","lat":2.960,"lon":99.060},
-                    {"nama_kabupaten_kota":"Tapanuli Utara","lat":2.000,"lon":99.070},
-                    {"nama_kabupaten_kota":"Langkat","lat":3.850,"lon":98.300}
+                    {"nama_kabupaten_kota":"Deli Serdang","lat":3.12,"lon":98.99},
+                    {"nama_kabupaten_kota":"Serdang Bedagai","lat":3.15,"lon":99.10},
+                    {"nama_kabupaten_kota":"Simalungun","lat":2.96,"lon":99.06},
+                    {"nama_kabupaten_kota":"Tapanuli Utara","lat":2.00,"lon":99.07},
+                    {"nama_kabupaten_kota":"Langkat","lat":3.85,"lon":98.30},
+                    {"nama_kabupaten_kota":"Toba","lat":2.36,"lon":99.30},
+                    {"nama_kabupaten_kota":"Tapanuli Selatan","lat":1.55,"lon":99.14},
+                    {"nama_kabupaten_kota":"Mandailing Natal","lat":1.00,"lon":99.50},
+                    {"nama_kabupaten_kota":"Labuhan Batu","lat":1.90,"lon":99.96},
+                    {"nama_kabupaten_kota":"Padang Lawas Utara","lat":1.64,"lon":99.83}
                 ])
                 peta_data = koordinat[koordinat["nama_kabupaten_kota"].isin(pilihan_kabupaten)]
                 if not peta_data.empty:
@@ -523,8 +530,8 @@ elif halaman == "📊 Data & Statistik":
                                              hover_name="nama_kabupaten_kota",projection="mercator")
                     fig_map.update_traces(marker=dict(size=13,color="#F39A24",line=dict(width=2,color="#174A32")),
                                           textposition="top center",textfont=dict(size=11,color="#173D2C"))
-                    fig_map.update_geos(scope="asia",center=dict(lat=2.5,lon=98.8),
-                        lataxis_range=[-1,7],lonaxis_range=[94,102],showcountries=True,
+                    fig_map.update_geos(scope="asia",center=dict(lat=2.0,lon=99.25),
+                        lataxis_range=[-0.5,4.8],lonaxis_range=[97.0,101.0],showcountries=True,
                         countrycolor="#B8C9BA",showland=True,landcolor="#EEF3EA",
                         showocean=True,oceancolor="#E7F0F2",showcoastlines=True,
                         coastlinecolor="#A8BDAE",showframe=False,bgcolor="rgba(0,0,0,0)")
